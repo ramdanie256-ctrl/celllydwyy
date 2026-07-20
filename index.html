@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Message for Celly Dwy 🤍</title>
+    <!-- Mengimport font lucu & bergaya tulisan tangan -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fff0f5;
+            --envelope-color: #ff99bb;
+            --envelope-inside: #ff77aa;
+            --envelope-flap: #ffb3cc;
+            --letter-color: #ffffff;
+            --text-color: #ff4d79;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Fredoka', 'Patrick Hand', 'Comic Sans MS', sans-serif;
+            position: relative;
+        }
+
+        /* Elemen Dekorasi Background Tetap */
+        .bg-decor {
+            position: absolute;
+            opacity: 0.15;
+            user-select: none;
+            pointer-events: none;
+            animation: floatGently 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatGently {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        .bd-1 { top: 10%; left: 10%; font-size: 45px; animation-delay: 0s; }
+        .bd-2 { top: 15%; right: 15%; font-size: 45px; animation-delay: 0.5s; }
+        .bd-3 { bottom: 15%; left: 12%; font-size: 45px; animation-delay: 1s; }
+        .bd-4 { bottom: 10%; right: 10%; font-size: 45px; animation-delay: 1.5s; }
+        .bd-5 { top: 45%; left: 5%; font-size: 55px; animation-delay: 0.7s; }
+        .bd-6 { top: 40%; right: 6%; font-size: 50px; animation-delay: 1.2s; }
+
+        /* Awan Hiasan Bergerak */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 100px;
+            pointer-events: none;
+            z-index: 0;
+            animation: moveCloud 25s linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+        }
+        .cloud.c1 { width: 150px; height: 50px; top: 15%; left: -160px; }
+        .cloud.c1::before { width: 70px; height: 70px; top: -30px; left: 20px; }
+        .cloud.c1::after { width: 50px; height: 50px; top: -20px; right: 25px; }
+
+        .cloud.c2 { width: 200px; height: 60px; top: 60%; left: -210px; animation-duration: 35s; animation-delay: 5s; }
+        .cloud.c2::before { width: 90px; height: 90px; top: -40px; left: 30px; }
+        .cloud.c2::after { width: 60px; height: 60px; top: -25px; right: 30px; }
+
+        @keyframes moveCloud {
+            0% { left: -220px; }
+            100% { left: 100vw; }
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            cursor: pointer;
+            z-index: 10;
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.1);
+        }
+
+        /* Amplop Lucu Bermotif Renda Kasih Sayang */
+        .envelope-wrapper {
+            position: relative;
+            width: 330px;
+            height: 230px;
+            background-color: var(--envelope-color);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            border-radius: 15px;
+            border: 4px dashed #ffffff; /* Motif jahitan renda baju boneka */
+        }
+
+        /* Tutup Amplop Atas */
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 0;
+            height: 0;
+            border-left: 165px solid transparent;
+            border-right: 165px solid transparent;
+            border-top: 135px solid var(--envelope-flap);
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 4;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.1));
+        }
+
+        /* Sisi Depan Amplop */
+        .envelope-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: -2px;
+            width: 0;
+            height: 0;
+            border-left: 165px solid transparent;
+            border-right: 165px solid transparent;
+            border-bottom: 125px solid var(--envelope-color);
+            z-index: 3;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 165px solid var(--envelope-inside);
+            border-right: 165px solid transparent;
+            border-bottom: 125px solid transparent;
+            bottom: -2px;
+            left: -2px;
+            z-index: 2;
+            opacity: 0.8;
+        }
+
+        /* Kertas Surat Gembira */
+        .letter {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            width: 300px;
+            height: 200px;
+            background-color: var(--letter-color);
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.6s;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            border: 3px dotted #ff88aa;
+            overflow-y: auto;
+        }
+
+        /* Struktur Tulisan Terorganisir & Menarik */
+        .letter-content {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .container.open .letter-content {
+            opacity: 1;
+            transition-delay: 0.4s;
+        }
+
+        .letter .header-text {
+            font-size: 20px;
+            color: #ff3366;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed #ffb3cc;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .letter .body-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a4a4a;
+            font-family: 'Fredoka', sans-serif;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .letter .highlight-text {
+            font-size: 16px;
+            color: #d6336c;
+            font-family: 'Patrick Hand', cursive;
+            font-weight: bold;
+            background-color: #fff0f5;
+            padding: 8px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px dashed #ff99bb;
+            margin-bottom: 12px;
+        }
+
+        .letter .footer-text {
+            font-size: 16px;
+            color: #ff3366;
+            font-family: 'Patrick Hand', cursive;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .letter .stiker {
+            font-size: 26px;
+            margin-top: 10px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* Animasi Ketika Amplop Dibuka */
+        .container.open .envelope-wrapper::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .container.open .letter {
+            transform: translateY(-160px) rotate(-1deg);
+            z-index: 5;
+            height: 340px;
+            box-shadow: 0 25px 45px rgba(255, 105, 180, 0.35);
+        }
+
+        /* Segel Pita Lucu Berdenyut */
+        .heart-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            font-size: 45px;
+            animation: heartBeat 1.2s infinite;
+            transition: opacity 0.3s, transform 0.3s;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.15));
+        }
+
+        @keyframes heartBeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            14% { transform: translate(-50%, -50%) scale(1.15); }
+            28% { transform: translate(-50%, -50%) scale(1); }
+            42% { transform: translate(-50%, -50%) scale(1.15); }
+            70% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .container.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+        }
+
+        /* Teks Petunjuk */
+        .hint {
+            position: absolute;
+            bottom: -45px;
+            width: 100%;
+            text-align: center;
+            color: #ff4d79;
+            font-size: 15px;
+            font-weight: 600;
+            animation: bounce 0.8s infinite alternate;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        /* Hujan Bunga Berukuran Besar & Ramai */
+        .falling {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+            filter: drop-shadow(0 3px 6px rgba(255,182,193,0.4));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(35px);
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(-35px);
+                opacity: 0;
+            }
+        }
+
+        /* Efek Ledakan Pop Up */
+        .burst-item {
+            position: absolute;
+            pointer-events: none;
+            z-index: 6;
+            font-size: 30px;
+            animation: burstOut 0.8s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tw-x), var(--tw-y)) scale(1.6) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Awan Hiasan Bergerak -->
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <!-- Elemen Boneka & Bunga Tetap di Background -->
+    <div class="bg-decor bd-1">🧸</div>
+    <div class="bg-decor bd-2">🌸</div>
+    <div class="bg-decor bd-3">🌷</div>
+    <div class="bg-decor bd-4">🧸</div>
+    <div class="bg-decor bd-5">🎀</div>
+    <div class="bg-decor bd-6">🧸</div>
+
+    <!-- Main Envelope -->
+    <div class="container" onclick="toggleEnvelope(event)">
+        <div class="envelope-wrapper">
+            <div class="envelope-front"></div>
+            <div class="letter">
+                <div class="letter-content">
+                    <div class="header-text">✨ Haii Celly Dwy! ✨</div>
+                    
+                    <div class="body-text">
+                        Goodluckk forr todayy celllyy dwyy,,, semoga today berjalan lebih baik dari sebelum-sebelumnya. 
+                    </div>
+                    
+                    <div class="highlight-text">
+                        🌸 Semoga ada hal positive yang bikin u senyum yang palllinggg lebarr paling lucuuu,,, 🌸
+                    </div>
+                    
+                    <div class="footer-text">
+                        mangatsss mangatsss mangatsss celly dwyy si perempuan imut lusyuuu gemasss 🤍🤍🫂
+                    </div>
+                    
+                    <div class="stiker">🧸🌷✨</div>
+                </div>
+            </div>
+        </div>
+        <div class="heart-seal">🎀</div>
+        <div class="hint">Buka Surat dari Aku ✨</div>
+    </div>
+
+    <script>
+        // Emojis yang digunakan untuk hujan & ledakan
+        const items = ['🌸', '🧸', '🌷', '🎀', '✨', '💖', '💮'];
+
+        function toggleEnvelope(e) {
+            const container = document.querySelector('.container');
+            const isOpen = container.classList.contains('open');
+            
+            container.classList.toggle('open');
+
+            if (!isOpen) {
+                createBurstEffect();
+            }
+        }
+
+        function createBurstEffect() {
+            for (let i = 0; i < 25; i++) {
+                const burst = document.createElement('div');
+                burst.classList.add('burst-item');
+                burst.innerText = items[Math.floor(Math.random() * items.length)];
+                
+                burst.style.left = '50%';
+                burst.style.top = '50%';
+                burst.style.position = 'absolute';
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 180 + 100;
+                const moveX = Math.cos(angle) * distance + 'px';
+                const moveY = Math.sin(angle) * distance + 'px';
+
+                burst.style.setProperty('--tw-x', moveX);
+                burst.style.setProperty('--tw-y', moveY);
+
+                document.querySelector('.container').appendChild(burst);
+
+                setTimeout(() => {
+                    burst.remove();
+                }, 800);
+            }
+        }
+
+        // Membuat efek hujan bunga dan boneka YANG LEBIH BESAR
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling');
+            
+            item.innerText = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            
+            // UKURAN DIGEDEIN: antara 35px sampai 55px (sangat mencolok & lucu)
+            item.style.fontSize = Math.random() * (55 - 35) + 35 + 'px';
+            
+            item.style.animationDuration = Math.random() * (6 - 4) + 4 + 's';
+            item.style.opacity = Math.random() * (0.95 - 0.75) + 0.75;
+
+            document.body.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, 6000);
+        }
+
+        // Menjaga kerapatan hujan bunga
+        setInterval(createFallingItem, 180);
+    </script>
+</body>
+</html>
